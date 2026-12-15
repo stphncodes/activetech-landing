@@ -51,7 +51,7 @@ export default function Navbar() {
         />
       </Link>
 
-      <div className="hidden md:flex items-center space-x-4 smLaptop:space-x-6 max-smLaptop:text-xs max-desktop:text-sm desktop:space-x-8">
+      <div className="hidden md:flex items-center space-x-4 laptop:space-x-6 max-smLaptop:text-xs max-desktop:text-sm desktop:space-x-8">
         {navLinks.map((link, idx) => {
           // External links (like Blog)
           if (link.href) {
@@ -176,7 +176,7 @@ function MobileNav({
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -50, opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="h-fit bg-base p-5"
+        className="h-fit max-h-[100dvh] overflow-y-auto bg-base p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end dark:text-white text-black-font">
@@ -275,6 +275,14 @@ function MobileNav({
               </motion.div>
             );
           })}
+
+          <Link
+            href="/hire-a-talent"
+            onClick={toggleMenu}
+            className="mx-auto flex h-10 w-fit items-center rounded-sm bg-primary px-5 text-sm font-semibold text-white"
+          >
+            Hire A Talent
+          </Link>
         </motion.div>
       </motion.div>
     </motion.div>
