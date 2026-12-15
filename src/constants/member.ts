@@ -24,14 +24,14 @@ export const membersList: MemberProps[] = [
   {
     name: "David Emmanuel",
     slug: "david-emmanuel",
-    role: "COO & AI Researcher",
+    role: "COO & Applied AI",
     imageUrl: "david.jpg",
     email: "operations@activetechconsult.com",
     tagline:
       "Keeps Active Technologies running smoothly and explores how AI can make the products we build smarter.",
     bio: [
       "David is the Chief Operating Officer at Active Technologies, responsible for how the company runs day to day: how teams work together, how projects move forward, and how we deliver for our clients.",
-      "Alongside operations, David works as an AI researcher, exploring machine learning and data techniques and how they can be applied in the software we build.",
+      "Alongside operations, David is deeply immersed in applied AI, exploring how it can be put to work across different areas, especially marketing, design and content creation.",
     ],
     focusAreas: [
       {
@@ -45,9 +45,9 @@ export const membersList: MemberProps[] = [
           "Keeping client projects on track from kickoff through to release.",
       },
       {
-        title: "AI research",
+        title: "Applied AI",
         description:
-          "Studying machine learning methods and finding practical ways to use them in real products.",
+          "Finding practical ways to put AI to work, especially in marketing, design and content creation.",
       },
       {
         title: "Data analysis",
@@ -58,7 +58,7 @@ export const membersList: MemberProps[] = [
     activities: [
       "Overseeing day-to-day company operations",
       "Coordinating teams and delivery across client projects",
-      "Researching machine learning methods and how to apply them",
+      "Exploring practical applications of AI in marketing, design and content creation",
       "Analysing data and building models with Python and SQL",
       "Presenting findings through clear data visualisations",
     ],
@@ -73,19 +73,24 @@ export const membersList: MemberProps[] = [
   {
     name: "Joshua Madu",
     slug: "joshua-madu",
-    role: "Lead Software Engineer",
+    role: "Lead Software Engineer & Full-Stack Developer",
     imageUrl: "joshua-madu.jpeg",
     tagline:
       "Leads the engineering behind the software Active Technologies builds for its clients.",
     bio: [
       "Joshua is the Lead Software Engineer at Active Technologies, guiding the engineering team and the technical direction of the software we build.",
-      "Joshua works mainly on the backend, designing and building APIs and services with Node.js, NestJS, Express, MongoDB and TypeScript.",
+      "Joshua is a full-stack developer who works across the frontend and backend, building interfaces with React and Next.js and designing APIs and services with Node.js, NestJS, Express, MongoDB and TypeScript.",
     ],
     focusAreas: [
       {
         title: "Technical leadership",
         description:
           "Setting the technical direction for projects and guiding the engineers who build them.",
+      },
+      {
+        title: "Frontend engineering",
+        description:
+          "Building fast, responsive web interfaces with React and Next.js.",
       },
       {
         title: "Backend engineering",
@@ -106,11 +111,20 @@ export const membersList: MemberProps[] = [
     activities: [
       "Leading the engineering team on client projects",
       "Designing backend architecture and APIs",
+      "Building web interfaces with React and Next.js",
       "Building services with Node.js, NestJS and Express",
       "Modelling and managing data in MongoDB",
       "Reviewing code and supporting other engineers",
     ],
-    skills: ["Node JS", "NestJs", "Express JS", "MongoDB", "TypeScript"],
+    skills: [
+      "React JS",
+      "Next JS",
+      "Node JS",
+      "NestJs",
+      "Express JS",
+      "MongoDB",
+      "TypeScript",
+    ],
   },
   {
     name: "Debasish Sarkar",
