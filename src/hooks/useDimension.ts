@@ -1,23 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from "react";
 
+function subscribe(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+/**
+ * Viewport size. Both values are 0 on the server and during hydration, then
+ * update to the real size and follow window resizes.
+ */
 export default function useDimension() {
-  const [innerHeight, setInnerHeight] = useState(0);
-  const [innerWidth, setInnerWidth] = useState(0);
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setInnerHeight(window.innerHeight);
-      setInnerWidth(window.innerWidth);
-      window.addEventListener('resize', () => {
-        setInnerHeight(window.innerHeight);
-        setInnerWidth(window.innerWidth);
-      });
-      return () => {
-        window.removeEventListener('resize', () => {
-          setInnerHeight(window.innerHeight);
-          setInnerWidth(window.innerWidth);
-        });
-      };
-    }
-  }, []);
-  return { height: innerHeight, width: innerWidth };
+  const width = useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth,
+    () => 0
+  );
+  const height = useSyncExternalStore(
+    subscribe,
+    () => window.innerHeight,
+    () => 0
+  );
+  return { height, width };
 }

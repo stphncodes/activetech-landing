@@ -1,12 +1,10 @@
-import { Link } from "react-router-dom";
-import { navLinks } from "../../constants/navLinks";
+import Link from "next/link";
 import {
   FaFacebookF,
   FaInstagramSquare,
   FaLinkedin,
   FaTwitter,
 } from "react-icons/fa";
-import { scrollToSectionWithOffset } from "../../helpers/scrollHelper";
 
 const addresses = [
   {
@@ -23,6 +21,11 @@ const contacts = [
   { type: "phone", value: "+2348143795632", label: "Call us (Nigeria)" },
   { type: "phone", value: "+44 7397 194713", label: "Call us (UK)" },
   { type: "email", value: "info@activetechnologies.com", label: "Email us" },
+  {
+    type: "email",
+    value: "operations@activetechconsult.com",
+    label: "Email our operations team",
+  },
 ];
 
 const socialLinks = [
@@ -73,7 +76,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
             {/* Brand Section */}
             <div className="lg:col-span-1">
-              <Link to="/" className="inline-block mb-4">
+              <Link href="/" className="inline-block mb-4">
                 <img
                   src={"/Images/darkLogo.png"}
                   alt="Active Technologies - Software Engineers Nigeria"
@@ -95,7 +98,7 @@ export default function Footer() {
                 {quickLinks.map((link, idx) => (
                   <Link
                     key={idx}
-                    to={link.to}
+                    href={link.to}
                     className="text-gray-400 hover:text-white transition-colors text-sm block"
                   >
                     {link.label}

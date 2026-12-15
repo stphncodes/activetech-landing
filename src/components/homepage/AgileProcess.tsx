@@ -1,17 +1,14 @@
+"use client";
+
 import { agileProcesses, whyChooseAgile } from "../../constants/homepage";
-import { useTheme } from "../../context/theme-provider";
 import useDimension from "../../hooks/useDimension";
 import { FadeInUp, StaggerContainer } from "../AnimationWrapper";
 
 export default function AgileProcessSection() {
-  const { theme } = useTheme();
-
   const { width } = useDimension();
 
   const isTabletView = width < 840;
 
-  const logoSrc =
-    theme === "dark" ? "/Images/darkLogo.png" : "/Images/lightLogo.png";
   return (
     <div id="agile-process-section" className="general-padding py-12 md:py-20">
       <FadeInUp className="max-w-[45rem] smLaptop:max-w-[50rem]">
@@ -29,9 +26,14 @@ export default function AgileProcessSection() {
         <div className="w-full mt-20 mb-48 px-4">
           <div className="max-w-[32rem] smLaptop:max-w-[35rem] xlaptop:max-w-[40rem] desktop:max-w-[50rem] w-full mx-auto h-[750px] smLaptop:h-[850px] desktop:h-[950px] border border-black dark:border-pale-sky/50 rounded-[12rem] flex justify-center items-center relative">
             <img
-              src={logoSrc}
+              src="/Images/lightLogo.png"
               alt="Active Tech Logo"
-              className="w-40 smLaptop:w-44 desktop:w-56"
+              className="w-40 smLaptop:w-44 desktop:w-56 dark:hidden"
+            />
+            <img
+              src="/Images/darkLogo.png"
+              alt="Active Tech Logo"
+              className="w-40 smLaptop:w-44 desktop:w-56 hidden dark:block"
             />
 
             {agileProcesses.map((process, idx) => {

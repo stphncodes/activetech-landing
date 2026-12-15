@@ -1,17 +1,18 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
   "style": "default",
-  "rsc": false,
+  "rsc": true,
   "tsx": true,
   "tailwind": {
-    "config": "tailwind.config.js",
-    "css": "index.css",
+    "config": "",
+    "css": "src/app/globals.css",
     "baseColor": "slate",
     "cssVariables": false,
     "prefix": ""
   },
   "aliases": {
-    "components": "src/components/shadcn",
-    "utils": "src/lib/utils"
+    "components": "@/components/shadcn",
+    "ui": "@/components/shadcn/ui",
+    "utils": "@/lib/utils"
   }
 }

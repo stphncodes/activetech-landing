@@ -1,4 +1,6 @@
-import { useEffect, useState, ReactNode, ButtonHTMLAttributes } from "react";
+"use client";
+
+import { ReactNode, ButtonHTMLAttributes } from "react";
 
 type ButtonVariant = "default" | "outline" | "ghost" | "link";
 
@@ -24,17 +26,13 @@ const Button = ({
     link: "text-primary dark:text-white underline-offset-4 underline",
   };
 
-  const [activeVariant, setActiveVariant] = useState(variants[variant]);
-
-  useEffect(() => {
-    setActiveVariant(variants[variant]);
-  }, [variant]);
+  const activeVariant = variants[variant];
 
   return (
     <button
       type={type}
       disabled={loading || props.disabled}
-      className={`${activeVariant} ${className} relative h-10 rounded text-sm font-semibold px-3 transition-transform active:scale-95`}
+      className={`${activeVariant} ${className} relative h-10 rounded-sm text-sm font-semibold px-3 transition-transform active:scale-95`}
       {...props}
     >
       {loading && (

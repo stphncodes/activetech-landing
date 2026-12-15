@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { motion } from "framer-motion";
 import useDimension from "../../hooks/useDimension";
 import Button from "../formComponents/Button";
 import { FadeInUp, SlideIn } from "../AnimationWrapper";
+import { scrollToSectionWithOffset } from "../../helpers/scrollHelper";
 
 export default function HeroSection() {
   const { width } = useDimension();
@@ -20,7 +23,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-[2.4rem] mobile:text-[2.75rem] lgMobile:text-5xl desktop:text-6xl lgDesktop:text-7xl leading-tight desktop:leading-none lgDesktop:leading-tight font-bold"
+            className="text-[2.4rem] mobile:text-[2.75rem] lgMobile:text-5xl desktop:text-6xl lgDesktop:text-7xl leading-tight lgMobile:leading-none lgDesktop:leading-tight font-bold"
           >
             Turn Your <span className="text-primary">Idea</span> into a Thriving{" "}
             <span className="text-primary">Business.</span>
@@ -43,13 +46,20 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-8 laptop:mt-6 flex max-mobile:flex-col max-mobile:space-y-4 max-mobile:max-w-[12rem] max-laptop:justify-center mobile:space-x-5 mb-10"
           >
-            <Link to={"/hire-a-talent"}>
+            <Link href={"/hire-a-talent"}>
               <Button className="h-12 !px-3 mobile:!px-7 text-base transition-transform hover:scale-105">
                 Get Started
               </Button>
             </Link>
 
-            <Link to={"/#testimonials"}>
+            <Link
+              href="/#testimonials"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.replaceState(null, "", "#testimonials");
+                scrollToSectionWithOffset("testimonials", 100);
+              }}
+            >
               <Button
                 variant="outline"
                 className="h-12 !px-3 mobile:!px-7 text-base transition-transform hover:scale-105"
