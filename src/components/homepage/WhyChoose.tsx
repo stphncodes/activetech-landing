@@ -1,10 +1,10 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { whyChooseActiveTech } from '../../constants/homepage';
-import { useTheme } from '../../context/theme-provider';
 import { FadeInUp, StaggerContainer, StaggerItem } from '../AnimationWrapper';
 
 export default function WhyChooseSection() {
-  const { theme } = useTheme();
   return (
     <div id='why-choose-us-section' className='general-padding py-12 md:py-20'>
       <FadeInUp className='max-w-[35rem]'>
@@ -25,9 +25,16 @@ export default function WhyChooseSection() {
                 transition={{ duration: 0.3 }}
               >
                 <motion.img
-                  src={theme === 'dark' ? item.darkImgSrc : item.lightImgSrc}
+                  src={item.lightImgSrc}
                   alt='Active Tech vectors'
-                  className='w-16 md:w-20 smLaptop:w-24 -mt-12 md:-mt-16'
+                  className='w-16 md:w-20 smLaptop:w-24 -mt-12 md:-mt-16 dark:hidden'
+                  whileHover={{ rotate: [0, -10, 10, -10, 0] }}
+                  transition={{ duration: 0.5 }}
+                />
+                <motion.img
+                  src={item.darkImgSrc}
+                  alt='Active Tech vectors'
+                  className='w-16 md:w-20 smLaptop:w-24 -mt-12 md:-mt-16 hidden dark:block'
                   whileHover={{ rotate: [0, -10, 10, -10, 0] }}
                   transition={{ duration: 0.5 }}
                 />

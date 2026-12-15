@@ -1,4 +1,14 @@
-export const navLinks = [
+export interface NavLink {
+  label: string;
+  /** Internal route. */
+  path?: string;
+  /** Id of a homepage section to scroll to. */
+  selector?: string;
+  /** External URL, opened in a new tab. */
+  href?: string;
+}
+
+export const navLinks: NavLink[] = [
   {
     label: 'Why Choose Us',
     path: '/',

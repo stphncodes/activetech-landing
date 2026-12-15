@@ -1,29 +1,30 @@
+"use client";
+
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks } from "../../constants/navLinks";
 import Button from "../formComponents/Button";
 import { IoCloseOutline, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
-import { useTheme } from "../../context/theme-provider";
+import { useTheme } from "next-themes";
 import { CiMenuFries } from "react-icons/ci";
 import { useEffect, useState } from "react";
 import { scrollToSectionWithOffset } from "../../helpers/scrollHelper";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const [openMenu, setOpenMenu] = useState(false);
 
-  const logoSrc =
-    theme === "dark" ? "/Images/darkLogo.png" : "/Images/lightLogo.png";
-
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
-    // Extract the hash from the location (removing the '#' symbol)
-    const hash = location.hash.replace("#", "");
+    // Arriving on the homepage with a hash (e.g. /#services-section):
+    // scroll to that section, leaving room for the fixed navbar.
+    const hash = window.location.hash.replace("#", "");
 
-    if (hash && location.pathname === "/") {
+    if (hash && pathname === "/") {
       // Wait for the page to render and any animations to complete
       const timeoutId = setTimeout(() => {
         scrollToSectionWithOffset(hash, 100);
@@ -31,25 +32,32 @@ export default function Navbar() {
 
       return () => clearTimeout(timeoutId);
     }
-  }, [location]);
+  }, [pathname]);
 
   return (
-    <div className="fixed z-20 bg-white/90 dark:bg-dark/80 backdrop-blur-sm top-0 left-0 right-0 h-20 smLaptop:h-24 flex justify-between items-center general-padding">
-      <Link to={"/"}>
+    <div className="fixed z-20 bg-white/90 dark:bg-dark/80 backdrop-blur-xs top-0 left-0 right-0 h-20 smLaptop:h-24 flex justify-between items-center general-padding">
+      <Link href="/">
+        {/* Both logos are rendered and switched with CSS so the server and
+            client markup match whatever theme is stored. */}
         <img
-          src={logoSrc}
+          src="/Images/lightLogo.png"
           alt="Active Tech Logo"
-          className="w-32 smLaptop:w-40"
+          className="w-32 smLaptop:w-40 dark:hidden"
+        />
+        <img
+          src="/Images/darkLogo.png"
+          alt="Active Tech Logo"
+          className="w-32 smLaptop:w-40 hidden dark:block"
         />
       </Link>
 
       <div className="hidden md:flex items-center space-x-4 smLaptop:space-x-6 max-smLaptop:text-xs max-desktop:text-sm desktop:space-x-8">
         {navLinks.map((link, idx) => {
           // External links (like Blog)
-          if ((link as any).href) {
+          if (link.href) {
             return (
               <a
-                href={(link as any).href}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 key={idx}
@@ -61,8 +69,8 @@ export default function Navbar() {
           }
 
           // Links with path (like /members)
-          const path = (link as any).path;
-          const selector = (link as any).selector;
+          const path = link.path ?? "/";
+          const selector = link.selector;
 
           // If it has a selector, it's a homepage section
           if (selector) {
@@ -70,16 +78,12 @@ export default function Navbar() {
               e.preventDefault();
 
               // If we're already on the homepage, scroll directly
-              if (location.pathname === "/") {
-                // Update URL hash using navigate to trigger React Router location update
-                navigate(`#${selector}`, { replace: true });
-                // Small delay to ensure browser processes the hash change
-                setTimeout(() => {
-                  scrollToSectionWithOffset(selector, 100);
-                }, 50);
+              if (pathname === "/") {
+                window.history.replaceState(null, "", `#${selector}`);
+                scrollToSectionWithOffset(selector, 100);
               } else {
-                // Navigate to homepage with hash, then scroll
-                navigate(`/#${selector}`, { replace: false });
+                // Navigate to homepage with hash; the effect above scrolls
+                router.push(`/#${selector}`);
               }
             };
 
@@ -98,7 +102,7 @@ export default function Navbar() {
           // Regular page navigation
           return (
             <Link
-              to={path}
+              href={path}
               key={idx}
               className="whitespace-nowrap cursor-pointer"
             >
@@ -108,17 +112,16 @@ export default function Navbar() {
         })}
       </div>
 
-      <div className="flex relative justify-end space-x-2 md:space-x-4">
+      <div className="flex relative justify-end gap-2 md:gap-4">
         <Button
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           variant="outline"
           className="!px-2 max-smLaptop:h-8"
+          type="button"
+          aria-label="Toggle dark mode"
         >
-          {theme === "dark" ? (
-            <IoMoonOutline className="text-xl" />
-          ) : (
-            <IoSunnyOutline className="text-xl" />
-          )}
+          <IoMoonOutline className="text-xl hidden dark:block" />
+          <IoSunnyOutline className="text-xl dark:hidden" />
         </Button>
 
         <Button
@@ -130,7 +133,7 @@ export default function Navbar() {
         </Button>
 
         <Button
-          onClick={() => navigate("/hire-a-talent")}
+          onClick={() => router.push("/hire-a-talent")}
           className="hidden md:block max-smLaptop:h-8"
           type="button"
         >
@@ -157,15 +160,15 @@ function MobileNav({
   isMenuOpen: boolean;
   toggleMenu: () => void;
 }) {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed top-0 left-0 h-[100dvh] dark:bg-dark/50 bg-dark/20 backdrop-blur-sm w-full z-30"
+      className="fixed top-0 left-0 h-[100dvh] dark:bg-dark/50 bg-dark/20 backdrop-blur-xs w-full z-30"
       onClick={toggleMenu}
     >
       <motion.div
@@ -194,10 +197,10 @@ function MobileNav({
         >
           {navLinks.map((link, idx) => {
             // External links (like Blog)
-            if ((link as any).href) {
+            if (link.href) {
               return (
                 <motion.a
-                  href={(link as any).href}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={toggleMenu}
@@ -213,8 +216,8 @@ function MobileNav({
               );
             }
 
-            const path = (link as any).path;
-            const selector = (link as any).selector;
+            const path = link.path ?? "/";
+            const selector = link.selector;
 
             // If it has a selector, it's a homepage section
             if (selector) {
@@ -225,16 +228,15 @@ function MobileNav({
                 toggleMenu();
 
                 // If we're already on the homepage, scroll after menu closes
-                if (location.pathname === "/") {
-                  // Update URL hash using navigate to trigger React Router location update
-                  navigate(`#${selector}`, { replace: true });
+                if (pathname === "/") {
+                  window.history.replaceState(null, "", `#${selector}`);
                   // Delay for menu to close, then scroll
                   setTimeout(() => {
                     scrollToSectionWithOffset(selector, 100);
                   }, 200);
                 } else {
-                  // Navigate to homepage with hash, then scroll
-                  navigate(`/#${selector}`, { replace: false });
+                  // Navigate to homepage with hash; Navbar's effect scrolls
+                  router.push(`/#${selector}`);
                 }
               };
 
@@ -264,7 +266,7 @@ function MobileNav({
                 whileHover={{ scale: 1.05 }}
               >
                 <Link
-                  to={path}
+                  href={path}
                   onClick={toggleMenu}
                   className="whitespace-nowrap"
                 >

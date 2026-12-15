@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #0558ee;
+  --color-dark: #050419;
+  --color-secondary: #1bcbe7;
+  --color-pale-sky: #f7f7ff;
+  --color-grey: #f4f4f4;
+
+  /* Breakpoints are in rem (px / 16) so they sort correctly with the defaults. */
+  --breakpoint-xxmobile: 22.5625rem; /* 361px */
+  --breakpoint-xmobile: 24.375rem; /* 390px */
+  --breakpoint-mobile: 30.625rem; /* 490px */
+  --breakpoint-lgMobile: 35rem; /* 560px */
+  --breakpoint-xmd: 41.25rem; /* 660px */
+  --breakpoint-xxmd: 43.125rem; /* 690px */
+  --breakpoint-md: 52.5rem; /* 840px */
+  --breakpoint-smLaptop: 57.5rem; /* 920px */
+  --breakpoint-laptop: 64rem; /* 1024px */
+  --breakpoint-xlaptop: 66.875rem; /* 1070px */
+  --breakpoint-desktop: 76.875rem; /* 1230px */
+  --breakpoint-lgDesktop: 83.125rem; /* 1330px */
+  --breakpoint-xDesktop: 93.75rem; /* 1500px */
+  --breakpoint-extraLarge: 125rem; /* 2000px */
+
+  --animate-slide: slide 12s linear infinite;
+
+  @keyframes slide {
+    0%,
+    100% {
+      transform: translateX(-100%);
+    }
+    33% {
+      transform: translateX(0);
+    }
+    66% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Keep Tailwind 3 defaults the design was built on. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    opacity: 1;
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-white dark:bg-dark dark:text-white;
+}
+
+/* The window must stay the scrolling element: the navbar section links and
+   the scroll-to-top button rely on window scroll. Do not give html/body a
+   fixed height together with overflow, or <body> becomes the scroller. */
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.general-width {
+  @apply max-w-[90rem] mx-auto;
+}
+
+.general-padding {
+  @apply xlaptop:px-10 md:px-7 xxmobile:px-5 px-3;
+}
+
+.bg-base {
+  @apply bg-white dark:bg-dark dark:text-white;
+}
+
+.section-heading {
+  @apply xxmd:text-3xl text-2xl font-bold mb-3;
+}
+
+.card-heading {
+  @apply xmd:text-xl text-lg font-bold;
+}
+
+.bg-pale-sky {
+  @apply dark:bg-secondary/10;
+}
+
+.three-line-text-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.two-line-text-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.single-line-text-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

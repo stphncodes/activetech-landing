@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Button from "../formComponents/Button";
 import { FadeInUp } from "../AnimationWrapper";
 
@@ -53,7 +55,7 @@ export default function ElevateProjects() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Link className="mt-6 inline-block" to={"/hire-a-talent"}>
+            <Link className="mt-6 inline-block" href={"/hire-a-talent"}>
               <Button className="mx-auto lgMobile:!text-base h-12 px-5 lgMobile:px-8 font-bold">
                 Get Started
               </Button>

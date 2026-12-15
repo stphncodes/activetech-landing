@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   ChangeEvent,
   InputHTMLAttributes,
@@ -36,7 +38,7 @@ const BaseInput: React.FC<BaseInputProps> = ({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
-          className={`w-full bg-pale-sky placeholder:text-sm border dark:border-gray-500 px-2 py-1 focus:outline-none ${
+          className={`w-full bg-pale-sky placeholder:text-sm border dark:border-gray-500 px-2 py-1 focus:outline-hidden ${
             error ? 'border border-red-500' : ''
           }`}
         />
@@ -47,7 +49,7 @@ const BaseInput: React.FC<BaseInputProps> = ({
           placeholder={placeholder}
           value={value}
           onChange={onChange}
-          className={`h-10 w-full bg-pale-sky placeholder:text-sm border dark:border-gray-500 px-2 py-1 focus:outline-none ${
+          className={`h-10 w-full bg-pale-sky placeholder:text-sm border dark:border-gray-500 px-2 py-1 focus:outline-hidden ${
             error ? 'border border-red-500' : ''
           }`}
         />

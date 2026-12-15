@@ -1,3 +1,5 @@
+"use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
@@ -16,7 +18,7 @@ import {
   contactFormSchema,
 } from "../../constants/validators/Contact.validator";
 import useContact from "../../hooks/useContact";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function ContactForm() {
   const form = useForm<ContactFormData>({
@@ -25,6 +27,7 @@ export default function ContactForm() {
   });
 
   const { handleSubmit, loading, error, success } = useContact();
+  const [honeypot, setHoneypot] = useState("");
 
   // Reset form when submission is successful
   useEffect(() => {
@@ -35,7 +38,7 @@ export default function ContactForm() {
 
   async function onSubmit(data: ContactFormData) {
     try {
-      await handleSubmit(data);
+      await handleSubmit(data, honeypot);
     } catch (error) {
       console.error("Form submission error:", error);
     }
@@ -61,6 +64,21 @@ export default function ContactForm() {
               to you soon.
             </div>
           )}
+
+          {/* Honeypot: hidden from people, filled in by bots. */}
+          <div className="hidden" aria-hidden="true">
+            <label>
+              Company
+              <input
+                type="text"
+                name="company"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </label>
+          </div>
 
           <div className="grid grid-cols-1 xmobile:grid-cols-2 gap-6 xmobile:gap-y-5 xmobile:gap-x-4 mobile:gap-y-8 mobile:gap-x-5 w-full">
             <FormField

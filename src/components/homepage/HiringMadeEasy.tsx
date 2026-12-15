@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { hiringMadeEasy } from "../../constants/homepage";
 import { FadeInUp, StaggerContainer, StaggerItem } from "../AnimationWrapper";
