@@ -156,7 +156,7 @@ export default async function TeamMemberPage({ params }: Props) {
           </div>
         </article>
 
-        <div className="mt-6 grid gap-6 laptop:grid-cols-5">
+        <div className="mt-6 grid grid-cols-1 gap-6 laptop:grid-cols-5">
           <section
             aria-labelledby="about-heading"
             className={`${panel} laptop:col-span-3`}
@@ -196,7 +196,7 @@ export default async function TeamMemberPage({ params }: Props) {
             <h2 id="focus-heading" className="section-heading">
               What {firstName} does
             </h2>
-            <ol className="mt-6 grid gap-4 mobile:grid-cols-2">
+            <ol className="mt-6 grid grid-cols-1 gap-4 mobile:grid-cols-2">
               {focusAreas.map((area, idx) => (
                 <li key={area.title} className={panel}>
                   <span
@@ -245,7 +245,7 @@ export default async function TeamMemberPage({ params }: Props) {
             <h2 id="more-heading" className="section-heading">
               More from the team
             </h2>
-            <ul className="mt-6 grid gap-4 mobile:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-4 xmd:grid-cols-2">
               {otherProfiles.map((other) => (
                 <li key={other.slug}>
                   <Link
@@ -254,10 +254,10 @@ export default async function TeamMemberPage({ params }: Props) {
                   >
                     <MemberAvatar member={other} size="sm" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold">
+                      <span className="block break-words font-semibold">
                         {other.name}
                       </span>
-                      <span className="block truncate text-sm text-primary dark:text-secondary">
+                      <span className="block break-words text-sm text-primary dark:text-secondary">
                         {other.role}
                       </span>
                     </span>

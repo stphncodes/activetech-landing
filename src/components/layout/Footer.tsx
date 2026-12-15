@@ -73,7 +73,7 @@ export default function Footer() {
       {/* Main Footer Content */}
       <div className="general-padding py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 lgMobile:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
             {/* Brand Section */}
             <div className="lg:col-span-1">
               <Link href="/" className="inline-block mb-4">
@@ -142,7 +142,7 @@ export default function Footer() {
                           ? `mailto:${contact.value}`
                           : `tel:${contact.value}`
                       }
-                      className="text-gray-400 hover:text-white transition-colors text-sm block"
+                      className="text-gray-400 hover:text-white transition-colors text-sm block break-all"
                       aria-label={contact.label}
                     >
                       {contact.value}

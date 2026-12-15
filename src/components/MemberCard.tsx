@@ -27,7 +27,7 @@ export default function MemberCard({ member }: { member: MemberProps }) {
       <MemberAvatar member={member} />
 
       {/* Not `relative`: the link's ::after must position against the card. */}
-      <h4 className="mt-5 w-full truncate text-lg font-semibold">
+      <h4 className="mt-5 w-full text-balance break-words text-lg font-semibold">
         {profileHref ? (
           // The stretched ::after makes the whole card open the profile.
           <Link
